@@ -1,57 +1,46 @@
-# Cantina Colégio Curso Raiz — Versão Web (Flask)
+# Cantina Raiz — Sistema de Gestão de Cantina Escolar
 
-## Estrutura
-```
-cantina_web/
-├── app.py               ← Backend Flask + banco de dados
-├── requirements.txt     ← Dependências Python
-├── Procfile             ← Comando para o Render
-└── templates/
-    └── index.html       ← Frontend completo (HTML + CSS + JS)
-```
-
-## Deploy no Render
-
-### 1. Suba para o GitHub
-```bash
-git init
-git add .
-git commit -m "Cantina web v1"
-git remote add origin https://github.com/SEU_USUARIO/cantina-raiz.git
-git push origin main
-```
-
-### 2. No Render (render.com)
-- New → Web Service
-- Conecte o repositório
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn app:app`
-
-### 3. Variáveis de ambiente no Render
-| Variável | Valor |
-|----------|-------|
-| `DATABASE_URL` | URL do PostgreSQL (Render cria automaticamente) |
-| `SECRET_KEY` | Uma senha qualquer (ex: `cantina-raiz-2024`) |
-
-### 4. Banco de dados
-- No Render: New → PostgreSQL
-- Copie a **Internal Database URL** e cole em `DATABASE_URL`
-- O sistema cria as tabelas automaticamente na primeira execução
-
-## Atualizar sem perder dados
-Os dados ficam no PostgreSQL — basta fazer push no GitHub:
-```bash
-git add .
-git commit -m "descrição da mudança"
-git push origin main
-```
-O Render faz o redeploy automaticamente. ✅
+Sistema web completo para gerir a cantina do Colégio Raiz: produtos e estoque, vendas, saldo dos alunos, caixa diário e relatórios em Excel, com telas para administração, cardápio público, aluno e tablet do balcão.
 
 ## Funcionalidades
-- 🛒 Venda com carrinho (adicionar, remover, **trocar itens**)
-- 💰 Formas de pagamento: Dinheiro, Pix, Cartão, A Pagar
-- 👥 Contas de alunos e funcionários com extrato
-- 💰 Fechamento de caixa diário com totais por forma
-- 📊 Histórico mensal de fechamentos
-- 📦 Controle de estoque
-- 📥 Exportação em Excel (extrato, estoque, fechamento, relatório mensal)
+
+- **Produtos e estoque** — cadastro, edição, controle de estoque e exportação
+- **Vendas** — registro de vendas, histórico, correção, troca de item e formas de pagamento
+- **Alunos e saldo** — cadastro/importação de pessoas, extrato, recargas com confirmação e quitação
+- **Caixa** — resumo do dia, fechamento, histórico e visão anual
+- **Relatórios em Excel** — estoque, extrato por aluno, fechamento e relatório mensal (openpyxl)
+- **Telas dedicadas** — cardápio público, página do aluno por matrícula e modo tablet para pedidos no balcão, com acesso por token/QR Code
+- **API REST** — mais de 40 rotas JSON consumidas pelo frontend
+
+## Tecnologias
+
+- **Python + Flask** — backend e API
+- **Flask-SQLAlchemy + PostgreSQL** — banco de dados
+- **HTML, CSS e JavaScript** — frontend
+- **openpyxl** — geração de planilhas Excel
+- **Gunicorn + Render** — deploy em produção
+
+## Como rodar localmente
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Variáveis de ambiente em produção: `SECRET_KEY` e a URL do banco de dados.
+
+## Estrutura
+
+```
+├── app.py               # Backend Flask + API + banco de dados
+├── requirements.txt
+├── Procfile             # Comando para o Render
+├── render.yaml
+└── templates/
+    ├── index.html       # Administração
+    ├── cardapio.html    # Cardápio público
+    ├── aluno.html       # Página do aluno
+    └── tablet.html      # Balcão/tablet
+```
+
+Projeto desenvolvido por [Milena Leite](https://github.com/milenafleite).
