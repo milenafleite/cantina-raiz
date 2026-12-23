@@ -6,7 +6,7 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "cantina-raiz-secret-2024")
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 # ─── BANCO DE DADOS ────────────────────────────────────────────────────────────
 # Suporte a PostgreSQL (Railway) ou SQLite local
