@@ -1,5 +1,7 @@
 # Cantina Raiz — Sistema de Gestão de Cantina Escolar
 
+**▶ Demo ao vivo:** https://carefree-inspiration-production-e8d4.up.railway.app
+
 Sistema web completo para gerir a cantina do Colégio Raiz: produtos e estoque, vendas, saldo dos alunos, caixa diário e relatórios em Excel, com telas para administração, cardápio público, aluno e tablet do balcão.
 
 ## Funcionalidades
